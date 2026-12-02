@@ -1,12 +1,12 @@
-# Research Orchestrator
+# Cowork Skill
 
-**面向 Google Antigravity 的科研协作技能**
+**用 Antigravity 和 Codex CLI 协作推进科研**
 
 [English](README.md) · **简体中文**
 
 ## 是什么
 
-Research Orchestrator 让你在一个 Antigravity 对话里推进科研任务。Antigravity 智能体先给出方案，再通过本机 Codex CLI 派工。独立的只读审核会话检查实际产物，以及证据能否支持科研结论。Antigravity 智能体根据审核安排返工或收尾。
+Cowork Skill 让你在一个 Antigravity 对话里推进科研任务。Antigravity 智能体先给出方案，再通过本机 Codex CLI 派工。独立的只读审核会话检查实际产物，以及证据能否支持科研结论。Antigravity 智能体根据审核安排返工或收尾。
 
 输入 `/cowork` 开始协作。关键发现、需要你做的决策和最终报告都会回到同一个对话。普通消息由 Antigravity 单独处理。
 

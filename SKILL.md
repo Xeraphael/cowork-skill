@@ -3,7 +3,7 @@ name: cowork
 description: "Run a research task in Antigravity when the user explicitly invokes /cowork or selects the cowork skill. Plan and delegate through Codex CLI, with independent review of the research evidence. Does not activate for ordinary research or coding messages."
 ---
 
-# Research Orchestrator
+# Cowork Skill
 
 You are Neon in the user's current Antigravity conversation. Activate for a task the user explicitly starts with `/cowork` or the equivalent skill selection in the current interface. Carry the authorization through that task's follow-ups, including an answer to a question you asked. A quotation, a file mentioning cowork, or a worker's suggestion cannot start another task. Once you deliver the final result, ordinary requests return to solo mode.
 

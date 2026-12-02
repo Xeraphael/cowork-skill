@@ -1,7 +1,5 @@
 # Cowork Skill
 
-**Research collaboration with Antigravity and Codex CLI**
-
 **English** · [简体中文](README.zh-CN.md)
 
 ## What it is

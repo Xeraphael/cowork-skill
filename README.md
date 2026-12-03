@@ -30,6 +30,6 @@ You need **Google Antigravity**, **Python 3.9+**, and a signed-in **Codex CLI** 
    /cowork Independently review whether the existing experiments support the claim that the new module improved performance. Keep the project read-only.
    ```
 
-You can add data, budget limits, or deliverable requirements in the same conversation. Add “plan only” to stop after the plan. You can also use `/cowork` in an Antigravity conversation in t3code.
+You can add data, budget limits, or deliverable requirements in the same conversation. Add “plan only” to stop after the plan.
 
 [MIT License](LICENSE)

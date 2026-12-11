@@ -4,7 +4,7 @@
 
 ## What it is
 
-Cowork Skill lets you start a research task from one Antigravity conversation. The Antigravity agent makes a plan and delegates the work through the local Codex CLI. A separate read-only reviewer checks the artifacts and whether the evidence supports the research conclusion. The Antigravity agent decides what to revise and when the task is ready to wrap up.
+Cowork Skill lets you start a research task from one Antigravity conversation. The Antigravity agent sets the scope, acceptance criteria, and verification stopping point, then delegates execution through the local Codex CLI. For scientific claims, high-risk methodology changes, or explicit review requests, a separate read-only reviewer checks the artifacts and whether the evidence supports the research conclusion. The Antigravity agent handles escalations, revisions, and wrap-up.
 
 Enter `/cowork` to start collaborating. You get material findings, decisions that need your input, and the final report in the same conversation. Ordinary messages stay in solo mode.
 

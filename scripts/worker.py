@@ -15,6 +15,8 @@ import uuid
 
 
 MODELS = {"sol": "gpt-6.2-sol", "astra": "gpt-6.2-astra"}
+EFFORTS = ("low", "medium", "high")
+DEFAULT_EFFORT = {"discuss": "medium", "execute": "medium", "review": "high"}
 MAC_CODEX = Path("/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex")
 LOCAL_TOOLS = [
     "--disable", "apps", "--disable", "plugins", "--disable", "computer_use",
@@ -27,13 +29,18 @@ ROLE = (
     "Do not bypass sandbox or approval decisions. Report blockers to Neon. "
 )
 STAGE_ROLE = {
-    "discuss": "Discuss options, trade-offs and acceptance criteria. Do not change files.",
-    "execute": "Implement the assigned scope and verify it. Preserve existing user changes. "
-               "Report changed paths, tests actually run, outcomes and blockers.",
-    "review": "Independently examine the actual artifacts against the original research question. "
-              "Check both correctness and whether the evidence supports the conclusion. "
-              "Identify confounds, missing controls, counterevidence and verification gaps where "
-              "relevant. Cite reproducible evidence. Do not change files.",
+    "discuss": "Discuss options, trade-offs and acceptance criteria concisely. Do not change files.",
+    "execute": "Implement the assigned scope and run only the requested or minimal targeted verification. "
+               "Inspect and preserve existing user changes before editing. Do not expand scope, run full "
+               "experiments, or wait for long cluster jobs unless explicitly asked. Fix errors and rerun "
+               "targeted checks within this turn before returning. Keep your final message concise: "
+               "outcome, changed paths, checks actually run, and blockers (write lengthy logs to a file "
+               "and cite its path).",
+    "review": "Independently examine the actual artifacts against the requested review scope and "
+              "research question. Check correctness and whether the evidence supports the claimed "
+              "conclusion. Distinguish blocking objections from minor non-blocking notes, and cite "
+              "reproducible evidence. Do not request extra experiments unless needed to resolve a "
+              "blocking claim. Do not change files.",
 }
 
 
@@ -179,10 +186,12 @@ def main():
     parser.add_argument("stage", choices=STAGE_ROLE)
     parser.add_argument("--workspace", required=True, type=Path)
     parser.add_argument("--model", choices=MODELS)
+    parser.add_argument("--effort", choices=EFFORTS)
     parser.add_argument("--resume", metavar="UUID")
     args = parser.parse_args()
     model = MODELS[args.model or ("astra" if args.stage == "review" else "sol")]
-    response = dict(ok=False, stage=args.stage, model=model, effort="high", thread_id=None)
+    effort = args.effort or DEFAULT_EFFORT[args.stage]
+    response = dict(ok=False, stage=args.stage, model=model, effort=effort, thread_id=None)
     try:
         workspace = args.workspace.expanduser().resolve()
         if not workspace.is_dir():
@@ -208,7 +217,7 @@ def main():
         if resume_id:
             command.append("resume")
         command.extend(["--skip-git-repo-check", "--json", "-m", model, "-c",
-                        'model_reasoning_effort="high"', *LOCAL_TOOLS, *mcp_overrides])
+                        f'model_reasoning_effort="{effort}"', *LOCAL_TOOLS, *mcp_overrides])
         if args.stage == "review":
             command.append("--ephemeral")
         if resume_id:
